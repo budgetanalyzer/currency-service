@@ -1,7 +1,8 @@
 package org.budgetanalyzer.currency.api.request;
 
-import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
+
+import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
  * Request DTO for updating an existing currency series.
