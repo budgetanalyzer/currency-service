@@ -409,6 +409,10 @@ public final class TestConstants {
   /** Message of the simulated non-cache failure in fail-open cache unit tests. */
   public static final String SIMULATED_UNEXPECTED_FAILURE_MESSAGE = "Simulated unexpected failure";
 
+  private TestConstants() {
+    throw new UnsupportedOperationException("Utility class - do not instantiate");
+  }
+
   /**
    * Returns the start of the warning that the fail-open cache logs when a keyed cache operation
    * fails, up to the exception class.
@@ -468,10 +472,6 @@ public final class TestConstants {
    */
   public static String failOpenCacheWarning(String operation, String cacheName, Throwable failure) {
     return failOpenCacheWarningPrefix(operation, cacheName) + failureSummary(failure);
-  }
-
-  private TestConstants() {
-    throw new UnsupportedOperationException("Utility class - do not instantiate");
   }
 
   private static String failureSummary(Throwable failure) {
