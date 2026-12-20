@@ -1,6 +1,7 @@
 package org.budgetanalyzer.currency.api.request;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
@@ -32,7 +33,8 @@ public record CurrencySeriesCreateRequest(
             description = "Whether this currency is enabled for exchange rate access",
             requiredMode = Schema.RequiredMode.REQUIRED,
             example = "true")
-        boolean enabled) {
+        @NotNull(message = "Enabled status is required")
+        Boolean enabled) {
 
   /**
    * Convert this request DTO to a domain entity.

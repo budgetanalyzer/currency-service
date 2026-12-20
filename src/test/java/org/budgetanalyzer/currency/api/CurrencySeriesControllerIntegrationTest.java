@@ -538,7 +538,7 @@ class CurrencySeriesControllerIntegrationTest extends AbstractControllerTest {
 
     performPost("/v1/currencies", requestJson)
         .andExpect(status().isBadRequest())
-        .andExpect(jsonPath("$.type").value("INVALID_REQUEST"));
+        .andExpect(jsonPath("$.type").value("VALIDATION_ERROR"));
 
     assertThat(currencySeriesRepository.count()).isZero();
   }
@@ -557,7 +557,7 @@ class CurrencySeriesControllerIntegrationTest extends AbstractControllerTest {
 
     performPost("/v1/currencies", requestJson)
         .andExpect(status().isBadRequest())
-        .andExpect(jsonPath("$.type").value("INVALID_REQUEST"));
+        .andExpect(jsonPath("$.type").value("VALIDATION_ERROR"));
 
     assertThat(currencySeriesRepository.count()).isZero();
   }
@@ -774,7 +774,7 @@ class CurrencySeriesControllerIntegrationTest extends AbstractControllerTest {
 
     performPut("/v1/currencies/" + saved.getId(), "{}")
         .andExpect(status().isBadRequest())
-        .andExpect(jsonPath("$.type").value("INVALID_REQUEST"));
+        .andExpect(jsonPath("$.type").value("VALIDATION_ERROR"));
 
     var unchanged = currencySeriesRepository.findById(saved.getId()).orElseThrow();
     assertThat(unchanged.isEnabled()).isTrue();

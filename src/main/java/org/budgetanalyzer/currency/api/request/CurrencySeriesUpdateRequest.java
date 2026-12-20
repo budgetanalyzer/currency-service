@@ -1,5 +1,7 @@
 package org.budgetanalyzer.currency.api.request;
 
+import jakarta.validation.constraints.NotNull;
+
 import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
@@ -17,4 +19,5 @@ public record CurrencySeriesUpdateRequest(
             description = "Whether this currency is enabled for exchange rate access",
             requiredMode = Schema.RequiredMode.REQUIRED,
             example = "true")
-        boolean enabled) {}
+        @NotNull(message = "Enabled status is required")
+        Boolean enabled) {}
