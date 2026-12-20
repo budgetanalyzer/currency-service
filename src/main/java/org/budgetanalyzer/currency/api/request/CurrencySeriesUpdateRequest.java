@@ -1,6 +1,7 @@
 package org.budgetanalyzer.currency.api.request;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotNull;
 
 /**
  * Request DTO for updating an existing currency series.
@@ -17,4 +18,5 @@ public record CurrencySeriesUpdateRequest(
             description = "Whether this currency is enabled for exchange rate access",
             requiredMode = Schema.RequiredMode.REQUIRED,
             example = "true")
-        boolean enabled) {}
+        @NotNull(message = "Enabled status is required")
+        Boolean enabled) {}
